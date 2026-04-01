@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo activar tu tienda — Ani Indumentaria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Jost', sans-serif; background: #faf7f4; color: #1a1614; line-height: 1.7; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+    h1 { font-size: 2rem; font-weight: 600; color: #1a1614; margin-bottom: .4rem; }
+    .subtitle { color: #9e9390; margin-bottom: 3rem; font-size: 1rem; }
+    .step { background: #fff; border-radius: 16px; padding: 1.8rem 2rem; margin-bottom: 1.5rem; border: 1px solid #e8e0db; position: relative; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: #c4956a; color: #fff; border-radius: 50%; font-weight: 600; font-size: 1rem; margin-bottom: 1rem; }
+    .step h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: .8rem; color: #1a1614; }
+    .step p { color: #6b5e58; font-size: .92rem; margin-bottom: .7rem; }
+    .step p:last-child { margin-bottom: 0; }
+    .step a { color: #c4956a; text-decoration: none; font-weight: 500; }
+    .step a:hover { text-decoration: underline; }
+    .code-block { background: #1a1614; color: #f0e6d8; padding: 1rem 1.2rem; border-radius: 10px; font-family: monospace; font-size: .88rem; margin: .8rem 0; white-space: pre; overflow-x: auto; }
+    .highlight { background: #fff3cd; border-left: 3px solid #c4956a; padding: .6rem 1rem; border-radius: 0 8px 8px 0; font-size: .88rem; margin: .8rem 0; }
+    .badge-demo { display: inline-block; background: #fff3cd; color: #856404; padding: .2rem .7rem; border-radius: 20px; font-size: .78rem; font-weight: 600; }
+    .badge-ok   { display: inline-block; background: #d1e7dd; color: #0f5132; padding: .2rem .7rem; border-radius: 20px; font-size: .78rem; font-weight: 600; }
+    ul { padding-left: 1.2rem; color: #6b5e58; font-size: .92rem; }
+    ul li { margin-bottom: .4rem; }
+    .img-hint { border: 2px dashed #e8e0db; border-radius: 10px; padding: 1.2rem; text-align: center; color: #9e9390; font-size: .85rem; margin: .8rem 0; }
+    .final { background: linear-gradient(135deg, #f5ede4, #ede0d4); border-radius: 16px; padding: 2rem; text-align: center; margin-top: 2rem; }
+    .final h2 { font-size: 1.4rem; margin-bottom: .5rem; }
+    .final p { color: #6b5e58; font-size: .92rem; }
+    .btn { display: inline-block; background: #1a1614; color: #fff; padding: .8rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 500; margin-top: 1rem; }
+    .divider { height: 1px; background: #e8e0db; margin: 2rem 0; }
+    strong { color: #1a1614; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>🛍️ Cómo activar tu tienda</h1>
+  <p class="subtitle">Seguí estos 5 pasos para que tu tienda funcione de verdad y puedas cargar tus productos.</p>
+
+  <!-- PASO 1 -->
+  <div class="step">
+    <div class="step-num">1</div>
+    <h2>Crear cuenta en Supabase (gratis)</h2>
+    <p>Supabase es la base de datos gratuita donde se van a guardar tus productos, categorías y pedidos.</p>
+    <p>👉 Entrá a <a href="https://supabase.com" target="_blank">supabase.com</a> y hacé click en <strong>"Start your project"</strong></p>
+    <p>Podés registrarte con tu cuenta de Google o GitHub — es gratis.</p>
+  </div>
+
+  <!-- PASO 2 -->
+  <div class="step">
+    <div class="step-num">2</div>
+    <h2>Crear un nuevo proyecto</h2>
+    <p>Una vez adentro, click en <strong>"New project"</strong> y completá:</p>
+    <ul>
+      <li><strong>Name:</strong> ani-indumentaria</li>
+      <li><strong>Database Password:</strong> creá una contraseña y guardala</li>
+      <li><strong>Region:</strong> South America (São Paulo)</li>
+    </ul>
+    <p style="margin-top:.8rem">Esperá unos 2 minutos mientras se crea el proyecto.</p>
+  </div>
+
+  <!-- PASO 3 -->
+  <div class="step">
+    <div class="step-num">3</div>
+    <h2>Crear las tablas de la base de datos</h2>
+    <p>Esto crea las "hojas" donde se van a guardar tus productos y pedidos.</p>
+    <p>En el menú izquierdo, click en <strong>"SQL Editor"</strong> → <strong>"New query"</strong></p>
+    <p>Abrí el archivo <strong>database.sql</strong> que está en el ZIP con el Bloc de notas, seleccioná todo (Ctrl+A), copialo y pegalo en Supabase.</p>
+    <p>Hacé click en <strong>"Run"</strong> (el botón verde ▶️).</p>
+    <div class="highlight">✅ Si ves "Success. No rows returned" — ¡perfecto, las tablas se crearon!</div>
+  </div>
+
+  <!-- PASO 4 -->
+  <div class="step">
+    <div class="step-num">4</div>
+    <h2>Crear tu usuario administrador</h2>
+    <p>Este es el usuario con el que vas a entrar al panel admin.</p>
+    <p>En el menú izquierdo: <strong>Authentication → Users → "Add user" → "Create new user"</strong></p>
+    <ul>
+      <li><strong>Email:</strong> tu email (ej: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cfaea1a68fa8a2aea6a3e1aca0a2">[email&#160;protected]</a>)</li>
+      <li><strong>Password:</strong> la contraseña que quieras</li>
+    </ul>
+    <p style="margin-top:.8rem">Click en <strong>"Create User"</strong>.</p>
+    <div class="highlight">⚠️ Guardá el email y contraseña — los vas a necesitar para entrar al admin.</div>
+  </div>
+
+  <!-- PASO 5 -->
+  <div class="step">
+    <div class="step-num">5</div>
+    <h2>Copiar las claves a config.js</h2>
+    <p>En Supabase, en el menú izquierdo: <strong>Project Settings (⚙️) → API</strong></p>
+    <p>Necesitás copiar estos dos valores:</p>
+    <ul>
+      <li><strong>Project URL</strong> — algo como <code>https://abcdefgh.supabase.co</code></li>
+      <li><strong>anon public</strong> key — un texto muy largo</li>
+    </ul>
+    <p style="margin-top:.8rem">Abrí el archivo <strong>config.js</strong> con el Bloc de notas y reemplazá:</p>
+    <div class="code-block">supabaseUrl: 'https://TU_PROYECTO.supabase.co',  // ← pegá tu Project URL
+supabaseKey: 'TU_ANON_PUBLIC_KEY',               // ← pegá tu anon key
+
+whatsappNumber: '5491100000000',  // ← tu número: 549 + tu número sin 0 ni 15
+                                  // Ej si tu número es 011-5555-1234 → 5491155551234</div>
+    <p>Guardá el archivo (Ctrl+S).</p>
+    <div class="highlight">✅ ¡Listo! La próxima vez que abras la tienda ya estará conectada a tu base de datos real.</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CÓMO ENTRAR AL ADMIN -->
+  <div class="step">
+    <div class="step-num">🔑</div>
+    <h2>Entrar al panel de administración</h2>
+    <p>Abrí el archivo <strong>admin/index.html</strong> en tu navegador.</p>
+    <p>Usá el email y contraseña que creaste en el Paso 4.</p>
+    <p>Desde ahí podés:</p>
+    <ul>
+      <li>➕ Agregar productos con fotos, precios y talles</li>
+      <li>✏️ Editar o eliminar productos existentes</li>
+      <li>📦 Ver y gestionar pedidos que llegan por WhatsApp</li>
+      <li>🏷️ Crear y editar categorías</li>
+    </ul>
+    <div class="highlight">
+      <strong>Modo demo:</strong> Mientras no configures Supabase, podés entrar con:<br>
+      Email: <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9cfdf8f1f5f2dcfdf2f5f5f2f8e9f1f9f2e8fdeef5fdb2fff3f1">[email&#160;protected]</a></strong> | Password: <strong>admin123</strong><br>
+      Pero los cambios se borran al cerrar el navegador.
+    </div>
+  </div>
+
+  <!-- FINAL -->
+  <div class="final">
+    <h2>¿Necesitás ayuda?</h2>
+    <p>Si en algún paso te
